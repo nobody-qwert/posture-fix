@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="A compact black-and-white visual guide to front-loading, position-specific strength, long-range isometrics, and practical compensatory exercise." name="description"/>
-<title>Your Day Pulls You Forward — Directional Loading + Long-Range Strength</title>
+<title>Front Loading — Daily Direction, End-Range Strength, Practical Training</title>
 <style>
     :root {
       --bg: #050505;
@@ -83,14 +83,14 @@
 
     h1 {
       margin-bottom: 24px;
-      font-size: clamp(4rem, 10vw, 9.7rem);
-      max-width: 9ch;
+      font-size: clamp(3.2rem, 6vw, 5.8rem);
+      max-width: 14ch;
     }
 
     h2 {
       margin-bottom: 22px;
-      font-size: clamp(2.8rem, 6.5vw, 6.3rem);
-      max-width: 12ch;
+      font-size: clamp(1.9rem, 3.1vw, 3.15rem);
+      max-width: 30ch;
     }
 
     h3 {
@@ -116,7 +116,7 @@
 
     .section {
       position: relative;
-      padding-block: clamp(92px, 13vw, 190px);
+      padding-block: clamp(48px, 6vw, 82px);
       border-top: 1px solid var(--line);
     }
 
@@ -132,10 +132,10 @@
 
     /* HERO */
     .hero {
-      min-height: 100svh;
+      min-height: auto;
       display: grid;
       align-items: center;
-      padding-block: 72px 36px;
+      padding-block: 52px 28px;
       border-top: 0;
     }
 
@@ -144,7 +144,7 @@
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
-      gap: clamp(30px, 6vw, 90px);
+      gap: clamp(26px, 4vw, 60px);
       align-items: center;
     }
 
@@ -193,7 +193,7 @@
 
     .hero-art {
       position: relative;
-      min-height: 620px;
+      min-height: 520px;
       display: grid;
       place-items: center;
       border: 1px solid var(--line);
@@ -336,12 +336,9 @@
 
     /* CAUSES */
     .cause-head {
-      display: grid;
-      grid-template-columns: 1fr .72fr;
-      gap: 36px;
-      align-items: end;
-      margin-bottom: 44px;
+      margin-bottom: 38px;
     }
+    .cause-head h2 { max-width: 18ch; }
 
     .definition {
       padding: 24px;
@@ -440,7 +437,7 @@
     .evidence-layout {
       display: grid;
       grid-template-columns: .85fr 1.15fr;
-      gap: clamp(30px, 6vw, 90px);
+      gap: clamp(26px, 4vw, 60px);
       align-items: start;
     }
     .sticky { position: sticky; top: 72px; }
@@ -667,13 +664,9 @@
         #050505;
     }
     .range-head {
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: clamp(30px, 6vw, 84px);
-      align-items: end;
-      margin-bottom: 44px;
+      margin-bottom: 38px;
     }
-    .range-head .lede { margin: 0; }
+    .range-head h2 { max-width: 19ch; }
     .range-diagram {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
@@ -698,7 +691,7 @@
       text-transform: uppercase;
     }
     .range-card h3 {
-      margin: 10px 0 8px;
+      margin: 0 0 10px;
       font-size: clamp(1.25rem, 2vw, 1.7rem);
       line-height: 1;
     }
@@ -753,23 +746,15 @@
       border: 1px solid var(--line);
       border-radius: 18px;
     }
-    .range-rule-card b {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 1rem;
-      letter-spacing: -.02em;
-    }
-    .range-rule-card span {
-      display: block;
+    .range-rule-card p {
+      margin: 0;
       color: var(--muted);
-      font-size: .8rem;
-      line-height: 1.45;
+      font-size: .84rem;
+      line-height: 1.5;
     }
+    .range-rule-card b { color: #fff; }
     .range-correction {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 22px;
-      align-items: center;
+      display: block;
       margin-top: 18px;
       padding: 24px;
       border: 1px solid #fff;
@@ -1019,12 +1004,12 @@
     .dash { stroke-dasharray: 12 12; }
 
     @media (max-width: 980px) {
-      .hero-grid, .fact-grid, .cause-head, .evidence-layout, .counter-grid,
-      .range-head, .solution-head, .safety-grid, .starter { grid-template-columns: 1fr; }
+      .hero-grid, .fact-grid, .evidence-layout, .counter-grid,
+      .solution-head, .safety-grid, .starter { grid-template-columns: 1fr; }
       .range-diagram { grid-template-columns: 1fr; }
       .range-symbol { transform: rotate(90deg); padding: 2px 0; }
       .range-rules { grid-template-columns: 1fr; }
-      .hero-art { min-height: 540px; }
+      .hero-art { min-height: 500px; }
       .cause-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .sticky { position: static; }
       .counter-art { min-height: 500px; }
@@ -1032,10 +1017,10 @@
     }
 
     @media (max-width: 700px) {
-      h1 { font-size: clamp(3.7rem, 19vw, 6rem); }
-      .hero { padding-top: 54px; }
+      h1 { font-size: clamp(3rem, 12vw, 4.7rem); max-width: 11.5ch; }
+      .hero { padding-top: 42px; }
       .hero-grid { grid-template-columns: 1fr; }
-      .hero-art { min-height: 470px; order: 2; }
+      .hero-art { min-height: 430px; order: 2; }
       .hero-stats { grid-template-columns: 1fr; }
       .hero-stat { border-right: 0; border-bottom: 1px solid var(--line); }
       .hero-stat:last-child { border-bottom: 0; }
@@ -1055,8 +1040,28 @@
       .footer-line { flex-direction: column; }
     }
 
+    .final-line {
+      margin-top: clamp(34px, 6vw, 72px);
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-start;
+      gap: 20px;
+      align-items: baseline;
+    }
+    .final-line b {
+      font-size: clamp(1.65rem, 3vw, 3rem);
+      letter-spacing: -.045em;
+    }
+    .final-line span {
+      color: var(--muted);
+      text-align: right;
+    }
+
     @media (max-width: 520px) {
       .exercise { grid-template-columns: 1fr; }
+      .final-line { align-items: flex-start; flex-direction: column; }
+      .final-line span { text-align: left; }
       .exercise-art {
         min-height: 220px;
         border-right: 0;
@@ -1066,10 +1071,152 @@
       .exercise-copy { padding: 22px; }
     }
 
+
+    /* COMPACT CONTINUOUS VERTICAL RHYTHM */
+    main > .section {
+      padding-block: clamp(30px, 3.2vw, 44px);
+    }
+    .hero {
+      padding-block: 36px 28px;
+    }
+    .cause-head,
+    .range-head {
+      margin-bottom: 24px;
+    }
+    .counter {
+      min-height: 0;
+      display: block;
+    }
+    .counter-grid {
+      gap: clamp(22px, 3vw, 42px);
+    }
+    .counter-art {
+      min-height: 420px;
+    }
+    .counter-art img {
+      max-height: 400px;
+    }
+    .counter-copy .callout {
+      margin-top: 18px;
+    }
+    .solution-head {
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .starter {
+      margin-top: 20px;
+    }
+    .final-line {
+      margin-top: 28px;
+      padding-top: 20px;
+    }
+
+    @media (max-width: 980px) {
+      main > .section { padding-block: 30px; }
+      .counter-art { min-height: 360px; }
+      .counter-art img { max-height: 350px; }
+      .solution-head { margin-bottom: 24px; }
+    }
+
+    @media (max-width: 700px) {
+      main > .section { padding-block: 26px; }
+      .hero { padding-block: 30px 24px; }
+      .counter-art { min-height: 320px; }
+      .counter-art img { max-height: 310px; }
+      .cause-head, .range-head { margin-bottom: 20px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
+    }
+
+    /* CALM, LINEAR READING FLOW */
+    .hero-grid,
+    .counter-grid {
+      grid-template-columns: minmax(0, 680px) minmax(320px, 1fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .hero-copy,
+    .counter-copy,
+    .range-head,
+    .solution-head {
+      text-align: left;
+    }
+
+    .counter-copy {
+      max-width: 680px;
+    }
+
+    .counter-copy .callout {
+      max-width: 620px;
+      padding-left: 16px;
+    }
+
+    .range-head h2,
+    .solution-head h2 {
+      max-width: 860px;
+    }
+
+    .solution-head {
+      display: block;
+      max-width: 860px;
+      margin-bottom: 26px;
+    }
+
+    .solution-rule {
+      max-width: 720px;
+      margin-top: 12px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--muted);
+    }
+
+    .starter {
+      display: block;
+      max-width: 900px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .starter-title {
+      display: block;
+      min-height: 0;
+      padding: 24px 28px 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .starter-title b {
+      font-size: clamp(1.45rem, 2vw, 2rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .starter-plan {
+      padding: 18px 28px 26px;
+    }
+
+    /* Keep the page informational rather than animated/attention-seeking. */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .exercise:hover { transform: none; }
+    .counter-art:hover img,
+    .hero-art:hover .hero-human { transform: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .counter-grid { grid-template-columns: 1fr; }
+      .counter-copy { order: 1; }
+      .counter-art { order: 2; }
+      .solution-head { max-width: 100%; }
     }
   </style>
 </head>
@@ -1081,17 +1228,9 @@
 <div class="wrap">
 <div class="hero-grid">
 <div class="hero-copy reveal">
-<p class="eyebrow">The directional-loading problem</p>
-<div aria-label="Common issues" class="issue-row">
-<span>Forward head</span>
-<span>Anterior pelvic tilt</span>
-<span>Abdomen projects</span>
-<span>Neck + back pain</span>
-<span>Some neck-related headaches</span>
-</div>
-<h1>Your day pulls you forward.</h1>
-<p class="lede"><strong>Head forward. Hands forward. Weight forward.</strong> The same direction repeats for hours. It is not the only cause of pain—but it is a pattern worth seeing.</p>
-<a class="scroll-cue" href="#scale"><i>↓</i> Follow the load</a>
+<h1>Most of your day loads you from the front.</h1>
+<p class="lede">Screens, dishes, tools, boxes, steering wheels, food and children keep the <strong>head, hands or weight in front of the body</strong>. The same direction repeats for hours.</p>
+<a class="scroll-cue" href="#causes"><i>↓</i> See the pattern</a>
 </div>
 <div aria-label="Detailed side-view human illustration showing a forward-head and forward-shifted posture pattern" class="hero-art reveal">
 <img alt="Detailed white-on-black illustration of a real human side profile with forward head, rounded trunk and projecting abdomen" class="hero-human" decoding="async" src="assets/hero-posture.webp"/>
@@ -1099,48 +1238,13 @@
 <span class="art-label two">Pelvis tilts</span>
 <span class="art-label three">Abdomen projects</span>
 </div>
-<div class="hero-stats reveal" id="scale">
-<div class="hero-stat"><b>619M</b><span>people with low back pain in 2020</span></div>
-<div class="hero-stat"><b>#1</b><span>cause of disability worldwide</span></div>
-<div class="hero-stat"><b>≈90%</b><span>of low back pain is non-specific</span></div>
-</div>
-</div>
-</div>
-</section>
-<section aria-labelledby="bigIssue" class="section">
-<div class="wrap fact-grid">
-<div class="big-fact reveal">
-<div>
-<p class="eyebrow">The scale</p>
-<span class="number">1 in 13</span>
-<span class="unit">people worldwide experienced low back pain in 2020.</span>
-</div>
-<p class="micro">Pain is real. The cause is usually multi-factorial: physical load, capacity, sleep, stress, health, work and more.</p>
-</div>
-<div class="truth-stack">
-<article class="truth-card reveal">
-<b>Posture is not a diagnosis.</b>
-<p>Forward head and pelvic tilt can exist without pain. Pain can exist without either pattern.</p>
-</article>
-<article class="truth-card reveal">
-<b>Appearance is not tissue damage.</b>
-<p>Pelvic and rib position can make the abdomen project. It does not create abdominal fat or prove weakness.</p>
-</article>
-<article class="truth-card reveal">
-<b>One factor is still modifiable.</b>
-<p>Daily life repeatedly puts the head, arms, tools and loads in front of the body.</p>
-</article>
 </div>
 </div>
 </section>
 <section aria-labelledby="causeTitle" class="section" id="causes">
 <div class="wrap">
 <div class="cause-head reveal">
-<div>
-<p class="eyebrow">The rabbit hole</p>
-<h2 id="causeTitle">Ten daily tasks. One repeated direction.</h2>
-</div>
-<div class="definition"><b>Front-loading:</b> the head, hands or weight stay in front of your base and tend to pull the body forward.</div>
+<h2 id="causeTitle">10 everyday tasks keep the head, hands or weight in front of your body.</h2>
 </div>
 <div class="cause-grid">
 <article class="cause-card reveal">
@@ -1214,101 +1318,26 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="evidenceTitle" class="section" id="evidence">
-<div class="wrap evidence-layout">
-<div class="sticky reveal">
-<p class="eyebrow">Measured—not guessed</p>
-<h2 id="evidenceTitle">A full shift showed a clear forward bias.</h2>
-<p class="lede">Wearable sensors tracked trunk position in 47 patient-care workers during one work shift.</p>
-</div>
-<div>
-<article class="study-card reveal">
-<div class="study-meta">
-<span>n = 47</span><span>full shift</span><span>wearable inclinometer</span>
-</div>
-<div class="ratio">
-<div class="datum"><b>141</b><span>minutes flexed forward &gt;20°</span></div>
-<div class="vs">VS</div>
-<div class="datum"><b>20</b><span>minutes extended backward &gt;10°</span></div>
-</div>
-<div aria-label="Approximately seven units forward to one unit backward" class="ratio-bar"><i></i><i></i></div>
-<div class="ratio-result">
-<strong>≈7:1</strong>
-<span>clear forward-flexion time compared with backward-extension time</span>
-</div>
-<p class="micro" style="margin:22px 0 0">The thresholds were different, so this is a simple contrast—not a universal biological ratio. The same study found 74% of the shift near upright.</p>
-</article>
-<article class="model-card reveal">
-<div class="model-head"><span>Illustrative lifestyle model</span><span>Not a population statistic</span></div>
-<div class="model-values">
-<div><b>9–10 h</b><span>front-positioned tasks</span></div>
-<div><b>0.5–1 h</b><span>rear-positioned loads</span></div>
-</div>
-<div class="ratio-result" style="margin-top:20px"><strong>≈10:1</strong><span>A useful thought experiment—not a measured universal average.</span></div>
-</article>
-</div>
-</div>
-</section>
 <section aria-labelledby="counterTitle" class="section counter" id="counterexample">
 <div class="wrap counter-grid">
+<div class="counter-copy reveal">
+<h2 id="counterTitle">A rear backpack is true back-loading—but the rider often leans forward to balance it.</h2>
+<p class="callout"><strong>Back-loading means resistance comes from behind.</strong> Training can reproduce that direction without carrying a heavy backpack.</p>
+</div>
 <div class="counter-art reveal">
 <img alt="Detailed monochrome illustration of a food-delivery cyclist carrying a large backpack behind the torso" decoding="async" loading="lazy" src="assets/counter-delivery.webp"/>
-</div>
-<div class="counter-copy reveal">
-<p class="eyebrow">The rare counterexample</p>
-<h2 id="counterTitle">A delivery backpack puts the load behind you.</h2>
-<span class="giant">But—</span>
-<p class="lede">the rider often leans forward to keep balance. A rear-positioned load is <strong>not automatically corrective</strong>.</p>
-<p class="callout">The goal is not to carry a heavy backpack. The goal is controlled training where resistance comes from behind and the body learns to brace against it.</p>
-</div>
-</div>
-</section>
-<section aria-labelledby="realityTitle" class="section" id="reality">
-<div class="wrap">
-<p class="eyebrow reveal">Reality check</p>
-<h2 class="reveal" id="realityTitle">Strong idea. No miracle claim.</h2>
-<div class="reality-grid">
-<article class="reality-card reveal">
-<h3>What repeated forward exposure may contribute to</h3>
-<ul class="clean-list">
-<li>Neck and back fatigue.</li>
-<li>Less movement variety.</li>
-<li>Lower tolerance for upright or extended positions.</li>
-<li>A habit of reaching the head and ribs forward.</li>
-<li>Pain in people who are already sensitive or under-recovered.</li>
-</ul>
-</article>
-<article class="reality-card reveal">
-<h3>What it does not prove</h3>
-<ul class="clean-list">
-<li>That posture alone caused your pain.</li>
-<li>That every headache comes from neck muscles.</li>
-<li>That ordinary low-back imbalance causes organ dysfunction.</li>
-<li>That a projecting abdomen is only a posture problem.</li>
-<li>That one exercise can reverse years of pain.</li>
-</ul>
-</article>
-</div>
-<div class="headache-fact reveal">
-<div class="brain">01</div>
-<p><strong>The brain itself does not feel pain.</strong> Headache pain comes from pain-sensitive nerves and tissues in and around the head. The neck can be one source—called cervicogenic headache—but headaches have many possible causes.</p>
 </div>
 </div>
 </section>
 <section aria-labelledby="rangeTitle" class="section range-section" id="long-length">
 <div class="wrap">
 <div class="range-head reveal">
-<div>
-<p class="eyebrow">Second principle</p>
-<h2 id="rangeTitle">Strong here does not mean strong there.</h2>
-</div>
-<p class="lede"><strong>Strength is partly position-specific.</strong> Training only where a muscle is short or mid-range does not guarantee equal force, control or tolerance near its longest usable position.</p>
+<h2 id="rangeTitle">Strength is position-specific: if you never train near end range, you may be weak there.</h2>
 </div>
 <div aria-label="Short-position strength contrasted with long-position isometric training" class="range-diagram reveal">
 <article class="range-card">
-<span class="step">01 · Short / mid range</span>
-<h3>Strong in the familiar position.</h3>
-<p>A muscle can produce force well here while remaining less prepared near the end of range.</p>
+<h3>01 · Short/mid-range work mainly builds short/mid-range strength.</h3>
+<p>Useful—but incomplete if you need force farther into the range.</p>
 <svg aria-label="Shortened muscle and tendon diagram" role="img" viewbox="0 0 340 190">
 <path class="fiber" d="M18 95 H72 C92 95 98 54 128 54 H212 C242 54 248 95 268 95 H322"></path>
 <path class="fiber" d="M18 95 H72 C92 95 98 136 128 136 H212 C242 136 248 95 268 95 H322"></path>
@@ -1319,9 +1348,8 @@
 </article>
 <div aria-hidden="true" class="range-symbol">≠</div>
 <article class="range-card">
-<span class="step">02 · Long usable range</span>
-<h3>Own the position—do not hang in it.</h3>
-<p>Move into a comfortable long position, then create active tension while the joints stay controlled.</p>
+<h3>02 · End-range strength requires active tension near end range.</h3>
+<p>Move into a comfortable long position and hold it with muscular control, not passive hanging.</p>
 <svg aria-label="Elongated muscle and tendon diagram" role="img" viewbox="0 0 340 190">
 <path class="fiber" d="M8 95 H68 C92 95 104 70 134 70 H206 C236 70 248 95 272 95 H332"></path>
 <path class="fiber" d="M8 95 H68 C92 95 104 120 134 120 H206 C236 120 248 95 272 95 H332"></path>
@@ -1333,34 +1361,21 @@
 </article>
 <div aria-hidden="true" class="range-symbol">→</div>
 <article class="range-card">
-<span class="step">03 · Isometric hold</span>
-<h3>Build time under controlled tension.</h3>
-<p>Use a position you can own. Keep breathing. Stop before compensation replaces the target position.</p>
+<h3>03 · Long isometrics train sustained control in that position.</h3>
+<p>Build toward 30–45 seconds only while the position and breathing stay clean.</p>
 <div aria-label="Build toward a 40 second hold" class="hold-clock">
 <b>40s</b>
-<span>practical target—not a magic minimum</span>
+<span>practical target · not a threshold</span>
 </div>
 </article>
-</div>
-<div class="range-rules reveal">
-<div class="range-rule-card"><b>BUILD TOWARD 30–45 SEC</b><span>A useful endurance range for controlled holds. Begin with 10–20 seconds when form or symptoms limit you.</span></div>
-<div class="range-rule-card"><b>LOAD THE RANGE YOU NEED</b><span>Isometric strength gains are strongest near the joint angle trained, with some transfer to nearby angles.</span></div>
-<div class="range-rule-card"><b>PROGRESS OVER WEEKS</b><span>Add tension, leverage, range or total work gradually. One long hold does not remodel tissue.</span></div>
-</div>
-<div class="range-correction reveal">
-<strong>Load &gt; clock</strong>
-<p><b>There is no established 40-second switch that uniquely targets fascia or tendon.</b> Tendon adaptation depends more on sufficient mechanical tension or strain, total loading and repeated progression. Experimental work supports high-strain, progressive loading; hold duration alone is not the deciding variable.</p>
 </div>
 </div>
 </section>
 <section aria-labelledby="solutionTitle" class="section" id="solution">
 <div class="wrap">
 <div class="solution-head reveal">
-<div>
-<p class="eyebrow">The handoff · 8 exercises</p>
-<h2 id="solutionTitle">Train the missing direction—and own the long range.</h2>
-</div>
-<div class="solution-rule"><b>Simple rule:</b> choose one rear-resistance drill, one long-range isometric and one brace drill. Train 2–3 days per week. Use a controlled, tolerable range and progress gradually.</div>
+<h2 id="solutionTitle">Use three tools: rear resistance, long-range holds and anterior bracing.</h2>
+<div class="solution-rule">Pick one from each category. Train 2–3 days per week. Use a controlled, tolerable range and progress gradually.</div>
 </div>
 <div class="exercise-grid">
 <article class="exercise reveal">
@@ -1397,48 +1412,12 @@
 </article>
 </div>
 <div class="starter reveal">
-<div class="starter-title"><b>10-minute<br/>start</b></div>
-<div class="starter-plan"><ol><li><strong>Wall drive hold:</strong> 3 × 20–40 seconds.</li><li><strong>Rear-belt walk:</strong> 3 × 20 metres.</li><li><strong>Incline push-up bottom hold:</strong> 3 × 20–40 seconds.</li><li><strong>Dead bug full-reach pause:</strong> 3 × 6 per side.</li></ol><p class="micro" style="margin:24px 0 0">Build toward 40 seconds only while alignment and breathing stay controlled. No hip bridge, cable press or band pull-apart included.</p></div>
+<div class="starter-title"><b>10-minute start</b></div>
+<div class="starter-plan"><ol><li><strong>Wall drive hold:</strong> 3 × 20–40 seconds.</li><li><strong>Rear-belt walk:</strong> 3 × 20 metres.</li><li><strong>Incline push-up bottom hold:</strong> 3 × 20–40 seconds.</li><li><strong>Dead bug full-reach pause:</strong> 3 × 6 per side.</li></ol><p class="micro" style="margin:24px 0 0">Build toward 40 seconds only while alignment and breathing stay controlled.</p></div>
 </div>
 </div>
 </section>
-<aside aria-labelledby="safetyTitle" class="safety">
-<div class="wrap safety-grid">
-<h2 id="safetyTitle">Not a posture problem.</h2>
-<div>
-<p class="lede" style="margin-bottom:24px">Seek urgent medical assessment for back pain or headache with serious new symptoms.</p>
-<div class="redflags">
-<div>New bowel or bladder changes</div>
-<div>Saddle or genital numbness</div>
-<div>Progressive leg weakness</div>
-<div>Sudden “worst-ever” headache</div>
-<div>Headache with fever, confusion or weakness</div>
-<div>Pain after major trauma</div>
-</div>
-</div>
-</div>
-</aside>
 </main>
-<footer>
-<div class="wrap">
-<p class="eyebrow">Sources + limits</p>
-<h3 style="max-width:24ch">This page presents directional loading and position-specific strength as training concepts—not a diagnosis or proof that one imbalance causes all pain.</h3>
-<div class="source-grid">
-<a href="https://www.who.int/news-room/fact-sheets/detail/low-back-pain" rel="noreferrer" target="_blank">WHO — Low back pain: 619 million people, leading cause of disability, ~90% non-specific.</a>
-<a href="https://stacks.cdc.gov/view/cdc/153679" rel="noreferrer" target="_blank">Arias et al., 2017 — full-shift trunk posture study in 47 patient-care workers.</a>
-<a href="https://pubmed.ncbi.nlm.nih.gov/31773477/" rel="noreferrer" target="_blank">Mahmoud et al., 2019 — systematic review of forward-head posture and neck pain.</a>
-<a href="https://www.ninds.nih.gov/health-information/disorders/headache" rel="noreferrer" target="_blank">NINDS — the brain itself does not feel pain; pain-sensitive structures generate headache pain.</a>
-<a href="https://ichd-3.org/11-headache-or-facial-pain-attributed-to-disorder-of-the-cranium-neck-eyes-ears-nose-sinuses-teeth-mouth-or-other-facial-or-cervical-structure/11-2-headache-attributed-to-disorder-of-the-neck/11-2-1-cervicogenic-headache/" rel="noreferrer" target="_blank">ICHD-3 — diagnostic definition of cervicogenic headache.</a>
-<a href="https://www.who.int/news/item/07-12-2023-who-releases-guidelines-on-chronic-low-back-pain" rel="noreferrer" target="_blank">WHO guideline summary — exercise, education and person-centred care; routine opioids are not recommended.</a>
-<a href="https://www.mayoclinic.org/symptoms/back-pain/basics/when-to-see-doctor/sym-20050878" rel="noreferrer" target="_blank">Mayo Clinic — urgent warning signs with back pain.</a>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7017593/" rel="noreferrer" target="_blank">Systematic review — evidence around excessive anterior pelvic tilt and corrective interventions remains limited.</a>
-<a href="https://pubmed.ncbi.nlm.nih.gov/30580468/" rel="noreferrer" target="_blank">Oranchuk et al., 2019 — systematic review: isometric adaptations depend on muscle length, joint angle, intensity and intent; longer-length training may transfer better.</a><a href="https://pubmed.ncbi.nlm.nih.gov/30943568/" rel="noreferrer" target="_blank">Lum &amp; Barbosa, 2019 — review: isometric training produces pronounced joint-angle-specific strength adaptations.</a><a href="https://pubmed.ncbi.nlm.nih.gov/27747846/" rel="noreferrer" target="_blank">Bohm et al., 2015 — tendon meta-analysis: loading magnitude is a major driver of tendon adaptation, more than contraction type.</a><a href="https://pubmed.ncbi.nlm.nih.gov/35657492/" rel="noreferrer" target="_blank">Lazarczuk et al., 2022 — tendon meta-analysis: higher localized tendon strain is associated with greater adaptation.</a><a href="https://pubmed.ncbi.nlm.nih.gov/25099962/" rel="noreferrer" target="_blank">Alegre et al., 2014 — trial: isometric training at different muscle lengths shifted strength toward the trained length; long-length training produced larger gains.</a><a href="https://pubmed.ncbi.nlm.nih.gov/30095504/" rel="noreferrer" target="_blank">Pearson et al., 2020 — 10-second and 40-second isometrics were similarly effective when total time under tension was matched; no universal 40-second threshold was established.</a><a href="https://pubmed.ncbi.nlm.nih.gov/38519507/" rel="noreferrer" target="_blank">Tsai et al., 2024 — 16-week Achilles study: high-intensity, high-strain loading improved tendon properties across several timing and volume protocols.</a></div>
-<div class="footer-line">
-<span>Designed as a one-page educational scroll.</span>
-<a href="#top">Back to top ↑</a>
-</div>
-</div>
-</footer>
 <script>
     const bar = document.querySelector('.progress span');
     const updateProgress = () => {
