@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A compact visual note on front-positioned daily loading, position-specific strength, long-range front-chain work and practical exercise.">
+<meta name="description" content="A simple visual note about front loading, position-specific strength, and grouped exercises.">
 <title>Front Loading — Daily Direction and Position-Specific Strength</title>
 <style>
   :root {
@@ -286,11 +286,155 @@
     text-transform: uppercase;
   }
 
+  .squat-study {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .squat-stage {
+    min-width: 0;
+    padding: 18px;
+    border-right: 1px solid var(--rule-light);
+  }
+  .squat-stage:last-child { border-right: 0; }
+  .squat-stage-plate {
+    height: 230px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+  }
+  .squat-stage-plate img {
+    width: auto;
+    max-width: 100%;
+    max-height: 224px;
+    object-fit: contain;
+  }
+  .squat-stage p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.42;
+  }
+  .squat-practice {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px solid var(--ink);
+  }
+  .squat-practice h3 { margin: 0; }
+  .squat-practice ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: squat-step;
+  }
+  .squat-practice li {
+    counter-increment: squat-step;
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.42;
+  }
+  .squat-practice li::before {
+    content: "0" counter(squat-step);
+    display: block;
+    margin-bottom: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+
   .method-note {
     max-width: 70ch;
     margin: -6px 0 22px 68px;
     color: var(--muted);
     font-size: .94rem;
+  }
+
+  .apt-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px minmax(0, 1fr);
+    grid-template-areas:
+      "squat center gada"
+      "hindu center hollow";
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .apt-card {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    min-height: 178px;
+    padding: 14px 16px;
+  }
+  .apt-card:nth-of-type(1),
+  .apt-card:nth-of-type(2) { border-bottom: 1px solid var(--rule-light); }
+  .apt-squat { grid-area: squat; }
+  .apt-gada { grid-area: gada; }
+  .apt-hindu { grid-area: hindu; }
+  .apt-hollow { grid-area: hollow; }
+  .apt-card .exercise-plate { height: 126px; }
+  .apt-card .exercise-plate img { max-height: 120px; }
+  .apt-card h3 { margin-bottom: 4px; }
+  .apt-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .79rem;
+    line-height: 1.38;
+  }
+  .apt-center {
+    grid-area: center;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    padding: 18px;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .apt-center img {
+    width: auto;
+    max-height: 260px;
+    object-fit: contain;
+  }
+  .apt-center h3 { margin: 8px 0 4px; }
+  .apt-center p {
+    max-width: 23ch;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.38;
+  }
+
+  .exercise-group { margin-top: 26px; }
+  .exercise-group-head {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 9px 0 10px;
+    border-top: 2px solid var(--ink);
+  }
+  .exercise-group-head span {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--muted);
+    font-size: .64rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+  }
+  .exercise-group-head h3 { margin: 0; font-size: 1.08rem; }
+  .exercise.exercise-caution {
+    grid-column: 1 / -1;
+    grid-template-columns: 250px minmax(0, 1fr);
+    padding: 22px 0;
   }
 
   .exercise-grid {
@@ -401,6 +545,18 @@
     .exercise-grid { grid-template-columns: 1fr; }
     .exercise.exercise-primary { grid-template-columns: 240px minmax(0, 1fr); }
     .method-note { margin-left: 68px; }
+    .apt-map {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "center center"
+        "squat gada"
+        "hindu hollow";
+    }
+    .apt-center { border: 0; border-bottom: 1px solid var(--rule); }
+    .apt-center img { max-height: 230px; }
+    .squat-stage-plate { height: 190px; }
+    .squat-stage-plate img { max-height: 184px; }
+    .squat-practice { grid-template-columns: 130px minmax(0, 1fr); }
   }
 
   @media (max-width: 680px) {
@@ -428,6 +584,23 @@
     .exercise.exercise-primary .exercise-plate img { max-height: 160px; }
     .exercise.exercise-primary.is-sequence .exercise-plate img { max-height: 146px; }
     .routine { grid-template-columns: 1fr; gap: 12px; }
+    .apt-card { grid-template-columns: 118px minmax(0, 1fr); min-height: 158px; }
+    .apt-card .exercise-plate { height: 112px; }
+    .apt-card .exercise-plate img { max-height: 108px; }
+    .exercise.exercise-caution { grid-template-columns: 180px minmax(0, 1fr); }
+    .squat-study { grid-template-columns: 1fr; }
+    .squat-stage {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      border-right: 0;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .squat-stage:last-child { border-bottom: 0; }
+    .squat-stage-plate { height: 150px; margin: 0; }
+    .squat-stage-plate img { max-height: 144px; }
+    .squat-practice { grid-template-columns: 1fr; gap: 10px; }
   }
 
   @media (max-width: 460px) {
@@ -439,70 +612,87 @@
     .exercise.exercise-primary .exercise-plate { height: 190px; justify-content: center; }
     .exercise.exercise-primary .exercise-plate img { max-height: 184px; }
     .method-note { margin-left: 0; }
+    .apt-map {
+      grid-template-columns: 1fr;
+      grid-template-areas: "center" "squat" "gada" "hindu" "hollow";
+    }
+    .apt-card,
+    .exercise.exercise-caution { grid-template-columns: 1fr; }
+    .apt-card { padding: 14px 0; }
+    .apt-card:nth-of-type(1),
+    .apt-card:nth-of-type(2),
+    .apt-card:nth-of-type(3) { border-bottom: 1px solid var(--rule-light); }
+    .apt-card:nth-of-type(4) { border-bottom: 0; }
+    .apt-card .exercise-plate { justify-content: center; }
+    .exercise-group-head { grid-template-columns: 64px minmax(0, 1fr); }
+    .squat-stage { grid-template-columns: 1fr; }
+    .squat-stage-plate { height: 190px; }
+    .squat-stage-plate img { max-height: 184px; }
+    .squat-practice ol { grid-template-columns: 1fr; gap: 12px; }
   }
 
   @media print {
     html, body { background: #fff; }
     body::before { display: none; }
     .paper { width: 100%; max-width: none; padding: 12mm 14mm; }
-    section, .task, .exercise { break-inside: avoid; }
+    section, .task, .exercise, .squat-stage { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <article class="paper">
   <div class="running-head">
-    <span>Directional loading in daily life</span>
-    <span>Movement · strength · position</span>
+    <span>Load direction in daily life</span>
+    <span>Movement · strength · range</span>
   </div>
 
   <header class="lead">
     <div>
-      <h1>Most of your day loads you from the front.</h1>
-      <p class="lede">Screens, dishes, tools, boxes, steering wheels and food keep the <strong>head, hands or weight in front of the body</strong>. The same direction repeats for hours.</p>
+      <h1>Daily life puts most loads in front of you.</h1>
+      <p class="lede">Screens, dishes, tools, boxes, steering wheels, and food stay <strong>in front of the body</strong>. The head and arms move forward for long periods.</p>
     </div>
     <figure class="lead-figure">
       <div class="lead-plate">
         <img src="assets/hero-posture.png?v=17" alt="Old training-manual style side-view illustration of a forward-head and forward-shifted posture pattern">
       </div>
-      <figcaption><b>Fig. 1.</b> Head forward; pelvis tilts; abdomen projects.</figcaption>
+      <figcaption><b>Fig. 1.</b> Forward head; forward pelvic tilt; abdomen projects.</figcaption>
     </figure>
   </header>
 
   <section aria-labelledby="daily-title">
     <div class="section-head">
       <div class="section-no">01</div>
-      <h2 id="daily-title">9 everyday tasks keep the head, hands or weight in front of your body.</h2>
+      <h2 id="daily-title">Nine common tasks put the head, hands, or load in front.</h2>
     </div>
 
     <div class="task-grid">
       <article class="task">
         <div class="task-plate"><img src="assets/task-desk.png?v=17" alt="Old Soviet training-manual style illustration of a person leaning toward a laptop"></div>
-        <div><span class="task-index">01</span><h3>Desk + laptop</h3><p>Head and hands drift toward the screen.</p></div>
+        <div><span class="task-index">01</span><h3>Desk + laptop</h3><p>The head and hands move toward the screen.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-phone.png?v=17" alt="Old Soviet training-manual style illustration of a person looking down at a phone"></div>
-        <div><span class="task-index">02</span><h3>Phone + reading</h3><p>The target sits low and forward.</p></div>
+        <div><span class="task-index">02</span><h3>Phone + reading</h3><p>The phone or page stays low and forward.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-dishes.png?v=17" alt="Old Soviet training-manual style illustration of a person washing dishes"></div>
-        <div><span class="task-index">03</span><h3>Washing dishes</h3><p>Hands work in front while the trunk leans in.</p></div>
+        <div><span class="task-index">03</span><h3>Washing dishes</h3><p>The hands stay in front. The trunk leans forward.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-cooking.png?v=17" alt="Old Soviet training-manual style illustration of a person preparing food at a counter"></div>
-        <div><span class="task-index">04</span><h3>Cooking + prep</h3><p>The work surface remains ahead of the body.</p></div>
+        <div><span class="task-index">04</span><h3>Cooking + food prep</h3><p>The work surface stays in front of the body.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-cleaning.png?v=17" alt="Old Soviet training-manual style illustration of a person leaning forward while cleaning"></div>
-        <div><span class="task-index">05</span><h3>Cleaning + reaching</h3><p>The tool and target stay ahead of the feet.</p></div>
+        <div><span class="task-index">05</span><h3>Cleaning + reaching</h3><p>The tool and target stay in front of the feet.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-lifting.png?v=17" alt="Old Soviet training-manual style illustration of a person lifting a box in front"></div>
-        <div><span class="task-index">06</span><h3>Lifting + carrying</h3><p>The object starts in front and below the body.</p></div>
+        <div><span class="task-index">06</span><h3>Lifting + carrying</h3><p>The object stays in front of the trunk.</p></div>
       </article>
       <article class="task">
         <div class="task-plate"><img src="assets/task-reaching.png?v=17" alt="Old Soviet training-manual style illustration of a person reaching forward while working"></div>
-        <div><span class="task-index">07</span><h3>Reaching forward</h3><p>Work stays beyond the torso and ahead of the feet.</p></div>
+        <div><span class="task-index">07</span><h3>Reaching forward</h3><p>The hands move beyond the trunk.</p></div>
       </article>
     </div>
 
@@ -517,15 +707,15 @@
   <section aria-labelledby="counter-title">
     <div class="section-head">
       <div class="section-no">02</div>
-      <h2 id="counter-title">Back-loading example: a backpack places weight behind the body.</h2>
+      <h2 id="counter-title">A backpack is a simple back-loading example.</h2>
     </div>
     <div class="counter-grid">
       <div class="counter-copy">
-        <p><strong>The load pulls you backward.</strong></p>
+        <p><strong>The weight is behind the body. It pulls the body backward.</strong></p>
       </div>
       <figure>
         <div class="counter-plate"><img src="assets/counter-delivery.png?v=17" alt="Side-view Soviet training-manual style illustration of a standing man carrying a large rear backpack"></div>
-        <figcaption><b>Fig. 2.</b> Rear-positioned backpack load.</figcaption>
+        <figcaption><b>Fig. 2.</b> Backpack load behind the body.</figcaption>
       </figure>
     </div>
   </section>
@@ -533,13 +723,13 @@
   <section aria-labelledby="range-title">
     <div class="section-head">
       <div class="section-no">03</div>
-      <h2 id="range-title">Strength is position-specific: if you never train near end range, you may be weak there.</h2>
+      <h2 id="range-title">Strength changes with joint position.</h2>
     </div>
 
     <div class="range-grid" aria-label="Short-position strength compared with long-position isometric training">
       <article class="range-entry">
-        <h3>01 · Short/mid-range work mainly builds short/mid-range strength.</h3>
-        <p>Useful—but incomplete if you need force farther into the range.</p>
+        <h3>01 · Short-range work builds most strength near that range.</h3>
+        <p>It does not fully prepare the end range.</p>
         <svg aria-label="Shortened muscle and tendon diagram" role="img" viewBox="0 0 340 190">
           <path class="fiber" d="M18 95 H72 C92 95 98 54 128 54 H212 C242 54 248 95 268 95 H322"></path>
           <path class="fiber" d="M18 95 H72 C92 95 98 136 128 136 H212 C242 136 248 95 268 95 H322"></path>
@@ -550,8 +740,8 @@
       </article>
 
       <article class="range-entry">
-        <h3>02 · End-range strength requires active tension near end range.</h3>
-        <p>Move into a comfortable long position and hold it with muscular control, not passive hanging.</p>
+        <h3>02 · Train near end range to get stronger near end range.</h3>
+        <p>Use muscle tension. Do not hang on the joints.</p>
         <svg aria-label="Elongated muscle and tendon diagram" role="img" viewBox="0 0 340 190">
           <path class="fiber" d="M8 95 H68 C92 95 104 70 134 70 H206 C236 70 248 95 272 95 H332"></path>
           <path class="fiber" d="M8 95 H68 C92 95 104 120 134 120 H206 C236 120 248 95 272 95 H332"></path>
@@ -563,8 +753,8 @@
       </article>
 
       <article class="range-entry">
-        <h3>03 · Long isometrics train sustained control in that position.</h3>
-        <p>Build toward 30–45 seconds only while the position and breathing stay clean.</p>
+        <h3>03 · Long holds build control and endurance in that position.</h3>
+        <p>Build toward 30–45 seconds. Stop when position or breathing changes.</p>
         <div class="hold-figure" aria-label="Build toward a 40 second hold">
           <div><b>40 s</b><span>Practical target · not a threshold</span></div>
         </div>
@@ -572,74 +762,141 @@
     </div>
   </section>
 
-  <section aria-labelledby="training-title">
+  <section aria-labelledby="squat-title">
     <div class="section-head">
       <div class="section-no">04</div>
-      <h2 id="training-title">Start with four controlled long-range drills; use the remaining exercises as support.</h2>
+      <h2 id="squat-title">The relaxed deep squat is a skill. Build it in stages.</h2>
     </div>
-    <p class="method-note">The first four drills build active strength at long muscle lengths or deep joint positions. Use light resistance, controlled breathing and a tolerable range.</p>
+    <p class="method-note">The end position is not a forced flat-back squat. Let the hips sink. Let the spine round. The back, neck, and arms can lengthen and relax.</p>
 
-    <div class="exercise-grid">
-      <article class="exercise exercise-primary">
-        <div class="exercise-plate"><img src="assets/exercise-overhead-gada.png?v=18" alt="Side-view Soviet training-manual style illustration of a man holding a light gada-like weight overhead and slightly behind the body"></div>
-        <div><span class="exercise-index">01 · FRONT CHAIN · LONG RANGE</span><h3>Overhead gada / light-load extension hold</h3><p>Use a very light gada, mace or small weight. Reach overhead and slightly behind while extending through the shoulders, upper back and hips. Do not collapse into the low back.</p><span class="dose">2–3 × 20–40 sec</span></div>
+    <div class="squat-study" aria-label="Three stages of deep-squat practice">
+      <article class="squat-stage">
+        <div class="squat-stage-plate"><img src="assets/squat-heels-raised-start.png?v=22" alt="Side-view illustration of an equipment-free deep squat with the heels raised and head forward for balance"></div>
+        <span class="exercise-index">01 · START</span>
+        <h3>Heels-raised squat</h3>
+        <p>Keep the heels up. Put weight on the forefeet. Let the head and torso move forward and down to balance the hips.</p>
       </article>
-      <article class="exercise exercise-primary">
-        <div class="exercise-plate"><img src="assets/exercise-nordic-curl-hold.png?v=19" alt="Side-view Soviet training-manual style illustration of a man holding a controlled Nordic curl with both knees supported on a padded floor mat and ankles anchored"></div>
-        <div><span class="exercise-index">02 · HAMSTRINGS · LONG RANGE</span><h3>Nordic curl static hold</h3><p>Anchor the ankles and keep a straight line from knees to shoulders. Lean forward from the knees, then hold before form breaks or the hamstrings cramp.</p><span class="dose">2–3 × 15–30 sec</span></div>
+      <article class="squat-stage">
+        <div class="squat-stage-plate"><img src="assets/squat-adult-resting.png?v=22" alt="Side-view illustration of an adult in a relaxed flat-foot deep squat with a rounded back and relaxed head"></div>
+        <span class="exercise-index">02 · ADULT END POSITION</span>
+        <h3>Relaxed resting squat</h3>
+        <p>Keep the feet flat. Sink the hips near the heels. Fold the torso between the thighs. Let the back round and the head hang.</p>
       </article>
-      <article class="exercise exercise-primary is-sequence">
-        <div class="exercise-plate"><img src="assets/exercise-hindu-pushup.png?v=18" alt="Two-stage Soviet training-manual illustration showing an up-dog position transitioning to a down-dog position"></div>
-        <div><span class="exercise-index">03 · FRONT CHAIN · LONG RANGE</span><h3>Hindu push-up</h3><p>Move slowly from up-dog to down-dog and back. Keep the arms active and use the whole controlled range; the up-dog phase places the front chain under tension while elongated.</p><span class="dose">2–3 × 4–8 slow cycles</span></div>
+      <article class="squat-stage">
+        <div class="squat-stage-plate"><img src="assets/squat-child-natural.png?v=22" alt="Illustration of a child in a natural flat-foot deep squat"></div>
+        <span class="exercise-index">03 · NATURAL REFERENCE</span>
+        <h3>Child squat</h3>
+        <p>Children often use this position during play. Use it as a movement reference, not a pass-or-fail test.</p>
       </article>
-      <article class="exercise exercise-primary">
-        <div class="exercise-plate"><img src="assets/exercise-deep-squat-hold.png?v=18" alt="Side-view Soviet training-manual style illustration of a man holding a deep squat with a small counterweight in front, head down and natural spinal curvature"></div>
-        <div><span class="exercise-index">04 · LEGS · DEEP RANGE</span><h3>Counterweight deep-squat hold</h3><p>Hold a small weight forward, keep the heels down and let the head angle down. Maintain active control while the spine keeps its natural whole curve.</p><span class="dose">2–3 × 20–40 sec</span></div>
+    </div>
+
+    <div class="squat-practice">
+      <h3>Progression</h3>
+      <ol>
+        <li>Start on the forefeet. Keep the heels raised. Use a depth that you control.</li>
+        <li>Practice 20–40-second holds. Keep the breath calm. Do not force the position.</li>
+        <li>Lower the heels over weeks or months. Aim for flat feet and hips near the heels.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="training-title">
+    <div class="section-head">
+      <div class="section-no">05</div>
+      <h2 id="training-title">Group the exercises by purpose. Start with the deep squat.</h2>
+    </div>
+    <p class="method-note">The center figure shows a posture pattern, not a diagnosis. The four drills around it train range and control.</p>
+
+    <div class="exercise-group-head"><span>GROUP 01</span><h3>Anterior pelvic tilt: range and abdominal control.</h3></div>
+
+    <div class="apt-map" aria-label="Anterior pelvic tilt with four related exercises">
+      <article class="apt-card apt-squat">
+        <div class="exercise-plate"><img src="assets/squat-heels-raised-start.png?v=22" alt="Side-view illustration of an equipment-free heels-raised deep squat"></div>
+        <div><span class="exercise-index">01 · START HERE</span><h3>Heels-raised deep squat</h3><p>Use no equipment. Keep the heels up. Let the head move forward and down. Lower the heels over time.</p><span class="dose">3 × 20–40 sec</span></div>
       </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-sled-push.png?v=18" alt="Old Soviet training-manual style illustration of a sled push or wall drive"></div>
-        <div><span class="exercise-index">05</span><h3>Sled push / wall drive</h3><p>Drive forward while the wall, car or sled pushes back through the arms and trunk. A static wall drive can be held.</p><span class="dose">3–5 × 20–40 sec</span></div>
+
+      <div class="apt-center">
+        <img src="assets/hero-posture.png?v=17" alt="Side-view illustration of forward pelvic tilt and increased low-back arch">
+        <h3>Anterior pelvic tilt</h3>
+        <p>The pelvis turns forward. The low-back arch can increase. The low back can feel tight.</p>
+      </div>
+
+      <article class="apt-card apt-gada">
+        <div class="exercise-plate"><img src="assets/exercise-overhead-gada.png?v=18" alt="Side-view illustration of a light overhead extension hold"></div>
+        <div><span class="exercise-index">02 · FRONT-CHAIN RANGE</span><h3>Overhead light-load hold</h3><p>Use a very light load. Reach up and slightly back. Keep the abdomen active.</p><span class="dose">2 × 20–40 sec</span></div>
       </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-resisted-walk.png?v=18" alt="Old Soviet training-manual style illustration of a forward walk against rear resistance"></div>
-        <div><span class="exercise-index">06</span><h3>Rear-belt forward walk</h3><p>Attach resistance behind the waist. Walk tall—or pause in a long split stance you can control.</p><span class="dose">3–5 × 20–40 m</span></div>
+
+      <article class="apt-card apt-hindu">
+        <div class="exercise-plate"><img src="assets/exercise-hindu-pushup.png?v=18" alt="Two-stage illustration of a Hindu push-up"></div>
+        <div><span class="exercise-index">03 · FRONT-CHAIN MOTION</span><h3>Hindu push-up</h3><p>Move slowly from up-dog to down-dog. Use only the range that you control.</p><span class="dose">2 × 4–8 cycles</span></div>
       </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-pushup.png?v=18" alt="Old Soviet training-manual style illustration of a push-up"></div>
-        <div><span class="exercise-index">07</span><h3>Push-up</h3><p>Move through a comfortable range while the trunk stays braced. Do not force a painful bottom position.</p><span class="dose">3 × 6–15</span></div>
+
+      <article class="apt-card apt-hollow">
+        <div class="exercise-plate"><img src="assets/exercise-hollow-hold.png?v=18" alt="Side-view illustration of a hollow-body hold"></div>
+        <div><span class="exercise-index">04 · ABDOMINAL CONTROL</span><h3>Hollow-body hold</h3><p>Keep the low back comfortable. Shorten the arm and leg levers if needed.</p><span class="dose">2–3 × 15–30 sec</span></div>
       </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-incline-pushup.png?v=18" alt="Old Soviet training-manual style illustration of an incline push-up"></div>
-        <div><span class="exercise-index">08</span><h3>Incline push-up</h3><p>Use a wall, rail or stable box. For long-range work, pause near the lowest controlled position.</p><span class="dose">3 × 20–40 sec or 6–15</span></div>
-      </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-hollow-hold.png?v=18" alt="Old Soviet training-manual style illustration of a hollow-body hold"></div>
-        <div><span class="exercise-index">09</span><h3>Hollow-body hold</h3><p>Build front-side trunk endurance. Lengthen the arm and leg levers only while the low back stays comfortable.</p><span class="dose">3 × 15–40 sec</span></div>
-      </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-dead-bug.png?v=18" alt="Old Soviet training-manual style illustration of a dead bug exercise"></div>
-        <div><span class="exercise-index">10</span><h3>Dead bug</h3><p>Reach the opposite arm and leg away, then pause without losing rib and pelvic control.</p><span class="dose">3 × 6–10 / side</span></div>
-      </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-front-plank.png?v=18" alt="Old Soviet training-manual style illustration of a front plank"></div>
-        <div><span class="exercise-index">11</span><h3>Front plank</h3><p>Build sustained whole-trunk stiffness without moving through the spine. Keep breathing throughout.</p><span class="dose">2–4 × 20–45 sec</span></div>
-      </article>
-      <article class="exercise">
-        <div class="exercise-plate"><img src="assets/exercise-chin-tuck.png?v=18" alt="Old Soviet training-manual style illustration of a chin tuck"></div>
-        <div><span class="exercise-index">12</span><h3>Chin tuck</h3><p>Glide the head straight back gently and hold without forcing the chin down or extending the neck.</p><span class="dose">3 × 10–20 sec</span></div>
-      </article>
+    </div>
+
+    <div class="exercise-group">
+      <div class="exercise-group-head"><span>GROUP 02</span><h3>Back-loading: resistance acts from behind or pushes back against you.</h3></div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-sled-push.png?v=18" alt="Side-view illustration of a sled push"></div>
+          <div><span class="exercise-index">05 · REAR RESISTANCE</span><h3>Sled push / wall drive</h3><p>Lean forward. Push the wall or sled. The surface pushes back through the arms and trunk.</p><span class="dose">3–5 × 20–40 sec</span></div>
+        </article>
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-resisted-walk.png?v=18" alt="Side-view illustration of a forward walk against rear resistance"></div>
+          <div><span class="exercise-index">06 · REAR RESISTANCE</span><h3>Rear-belt forward walk</h3><p>Attach resistance behind the waist. Walk forward. Keep the trunk tall.</p><span class="dose">3–5 × 20–40 m</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="exercise-group">
+      <div class="exercise-group-head"><span>GROUP 03</span><h3>Support work: pushing, trunk control, and neck control.</h3></div>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-incline-pushup.png?v=18" alt="Side-view illustration of an incline push-up"></div>
+          <div><span class="exercise-index">07</span><h3>Incline push-up</h3><p>Use a wall, rail, or stable box. Pause near the lowest position that you control.</p><span class="dose">3 × 6–15</span></div>
+        </article>
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-pushup.png?v=18" alt="Side-view illustration of a push-up"></div>
+          <div><span class="exercise-index">08</span><h3>Push-up</h3><p>Keep the trunk firm. Use a comfortable range. Do not force the bottom position.</p><span class="dose">3 × 6–15</span></div>
+        </article>
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-dead-bug.png?v=18" alt="Illustration of a dead bug exercise"></div>
+          <div><span class="exercise-index">09</span><h3>Dead bug</h3><p>Move one arm and the opposite leg away. Keep the ribs and pelvis controlled.</p><span class="dose">3 × 6–10 / side</span></div>
+        </article>
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-front-plank.png?v=18" alt="Side-view illustration of a front plank"></div>
+          <div><span class="exercise-index">10</span><h3>Front plank</h3><p>Keep a straight body line. Breathe during the hold.</p><span class="dose">2–4 × 20–45 sec</span></div>
+        </article>
+        <article class="exercise">
+          <div class="exercise-plate"><img src="assets/exercise-chin-tuck.png?v=18" alt="Two-stage side-view illustration of a chin tuck"></div>
+          <div><span class="exercise-index">11</span><h3>Chin tuck</h3><p>Move the head straight back. Do not force the chin down.</p><span class="dose">3 × 10–20 sec</span></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="exercise-group">
+      <div class="exercise-group-head"><span>GROUP 04</span><h3>Advanced posterior-chain work: use only when the low back is calm.</h3></div>
+      <div class="exercise-grid">
+        <article class="exercise exercise-caution">
+          <div class="exercise-plate"><img src="assets/exercise-nordic-curl-hold.png?v=19" alt="Side-view illustration of a Nordic curl with both knees on a pad and the ankles anchored"></div>
+          <div><span class="exercise-index">12 · ADVANCED · HAMSTRINGS</span><h3>Nordic curl static hold</h3><p>Do not start here. Use assistance. Lean a small distance at first. Use this drill only when the trunk stays stable and back symptoms are low. Stop if back pain increases.</p><span class="dose">2 × 10–20 sec to start</span></div>
+        </article>
+      </div>
     </div>
 
     <div class="routine">
-      <h3>10-minute start</h3>
+      <h3>Base session</h3>
       <div>
         <ol>
+          <li><strong>Deep-squat hold:</strong> 3 × 20–40 seconds.</li>
           <li><strong>Overhead light-load hold:</strong> 2 × 20–40 seconds.</li>
-          <li><strong>Nordic curl static hold:</strong> 2 × 15–30 seconds.</li>
-          <li><strong>Hindu push-up:</strong> 2 × 4–6 slow cycles.</li>
-          <li><strong>Counterweight deep squat:</strong> 2 × 20–40 seconds.</li>
+          <li><strong>Rear-belt walk:</strong> 3 × 20 metres.</li>
+          <li><strong>Dead bug:</strong> 2 × 6 per side.</li>
         </ol>
-        <p class="note">Keep the load light and stop the set when position, breathing or comfort deteriorates.</p>
+        <p class="note">Use light resistance. Stop when position, breathing, or comfort changes. Add the Nordic curl only after the base work is easy and the low back is calm.</p>
       </div>
     </div>
   </section>
